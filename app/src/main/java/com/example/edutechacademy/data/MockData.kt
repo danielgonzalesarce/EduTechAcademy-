@@ -13,7 +13,8 @@ object MockData {
             category = "Programación",
             description = "Aprende los fundamentos de Kotlin desde cero para crear aplicaciones Android modernas.",
             duration = "10 horas",
-            imageRes = R.drawable.img_kotlin
+            imageRes = R.drawable.img_kotlin,
+            isPopular = true
         ),
         Course(
             id = "2",
@@ -23,7 +24,8 @@ object MockData {
             category = "Diseño",
             description = "Domina las herramientas de diseño y principios de experiencia de usuario para interfaces complejas.",
             duration = "25 horas",
-            imageRes = R.drawable.img_uiux
+            imageRes = R.drawable.img_uiux,
+            isNew = true
         ),
         Course(
             id = "3",
@@ -43,7 +45,9 @@ object MockData {
             category = "Programación",
             description = "Aprende a construir interfaces declarativas y modernas con Jetpack Compose.",
             duration = "20 horas",
-            imageRes = R.drawable.img_compose
+            imageRes = R.drawable.img_compose,
+            isPopular = true,
+            isNew = true
         ),
         Course(
             id = "5",

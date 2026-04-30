@@ -13,10 +13,13 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.edutechacademy.data.MockData
 
+import com.example.edutechacademy.ui.viewmodel.UserViewModel
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CourseDetailScreen(navController: NavController, courseId: String?) {
+fun CourseDetailScreen(navController: NavController, userViewModel: UserViewModel, courseId: String?) {
     val course = MockData.courses.find { it.id == courseId }
+    val isEnrolled = course?.let { userViewModel.isEnrolled(it.id) } ?: false
 
     Scaffold(
         topBar = {
@@ -60,11 +63,17 @@ fun CourseDetailScreen(navController: NavController, courseId: String?) {
                 Text(text = "Duración: ${it.duration}", style = MaterialTheme.typography.bodyMedium)
                 Spacer(modifier = Modifier.weight(1f))
                 Button(
-                    onClick = { /* Inscribirse logic */ },
+                    onClick = { 
+                        course?.let { 
+                            userViewModel.enrollInCourse(it)
+                            navController.popBackStack()
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.medium
+                    shape = MaterialTheme.shapes.medium,
+                    enabled = !isEnrolled
                 ) {
-                    Text("Inscribirse")
+                    Text(if (isEnrolled) "Ya inscrito" else "Inscribirse")
                 }
             }
         } ?: run {

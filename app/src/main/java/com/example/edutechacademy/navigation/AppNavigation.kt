@@ -1,5 +1,7 @@
 package com.example.edutechacademy.navigation
 
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -17,7 +19,21 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Login.route
+        startDestination = Screen.Login.route,
+        enterTransition = {
+            slideInHorizontally(initialOffsetX = { it }, animationSpec = tween(500)) + 
+            fadeIn(animationSpec = tween(500))
+        },
+        exitTransition = {
+            slideOutHorizontally(targetOffsetX = { -it }, animationSpec = tween(500)) + 
+            fadeOut(animationSpec = tween(500))
+        },
+        popEnterTransition = {
+            fadeIn(animationSpec = tween(500))
+        },
+        popExitTransition = {
+            fadeOut(animationSpec = tween(500))
+        }
     ) {
         composable(Screen.Login.route) {
             LoginScreen(navController, userViewModel)
@@ -29,20 +45,20 @@ fun AppNavigation() {
             HomeScreen(navController, userViewModel)
         }
         composable(Screen.Courses.route) {
-            CoursesScreen(navController)
+            CoursesScreen(navController, userViewModel)
         }
         composable(
             route = Screen.CourseDetail.route,
             arguments = listOf(navArgument("courseId") { type = NavType.StringType })
         ) { backStackEntry ->
             val courseId = backStackEntry.arguments?.getString("courseId")
-            CourseDetailScreen(navController, courseId)
+            CourseDetailScreen(navController, userViewModel, courseId)
         }
         composable(Screen.Profile.route) {
             ProfileScreen(navController, userViewModel)
         }
         composable(Screen.MyCourses.route) {
-            MyCoursesScreen(navController)
+            MyCoursesScreen(navController, userViewModel)
         }
     }
 }
